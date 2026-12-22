@@ -22,13 +22,15 @@ CREATE TABLE IF NOT EXISTS sensor_readings (
     PRIMARY KEY (reading_id, recorded_at)
 );
 
--- Upgrade to TimescaleDB hypertable + 90-day retention automatically when available;
--- falls back cleanly to standard indexed PostgreSQL on free hosts like Neon.
+-- Upgrade to TimescaleDB hypertable when available; enable add_retention_policy
+-- only on the 'timescale' license (Neon ships the 'apache' TimescaleDB license).
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'timescaledb') THEN
         PERFORM create_hypertable('sensor_readings', 'recorded_at', if_not_exists => TRUE);
-        PERFORM add_retention_policy('sensor_readings', INTERVAL '90 days', if_not_exists => TRUE);
+        IF current_setting('timescaledb.license', true) = 'timescale' THEN
+            PERFORM add_retention_policy('sensor_readings', INTERVAL '90 days', if_not_exists => TRUE);
+        END IF;
     END IF;
 END $$;
 
