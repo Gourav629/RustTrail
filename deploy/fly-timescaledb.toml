@@ -1,0 +1,20 @@
+# Private TimescaleDB app on Fly.io (no public ports; reachable only via .internal).
+app = "hw827-timescaledb"
+primary_region = "sin"
+
+[build]
+  image = "timescale/timescaledb:latest-pg16"
+
+[env]
+  POSTGRES_DB = "hw827"
+  POSTGRES_USER = "hw827_prod"
+  PGDATA = "/var/lib/postgresql/data/pgdata"
+
+[[mounts]]
+  source = "pgdata"
+  destination = "/var/lib/postgresql/data"
+  initial_size = "1gb"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

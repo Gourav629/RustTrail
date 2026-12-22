@@ -1,0 +1,18 @@
+# Build outputs
+target/
+.embuild/
+mobile/build/
+mobile/.dart_tool/
+*.exe
+*.pdb
+
+# Secrets & local env
+.env
+*.pem
+*.crt
+*.key
+*.srl
+secrets.rs
+broker/passwd
+broker/certs/
+broker/data/

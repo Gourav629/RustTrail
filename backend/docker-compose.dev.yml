@@ -1,0 +1,23 @@
+# Local development TimescaleDB container (Windows Docker Desktop).
+# Start: docker compose -f docker-compose.dev.yml up -d
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: hw827-timescaledb-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hw827
+      POSTGRES_USER: hw827_dev
+      POSTGRES_PASSWORD: change_me_dev_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - hw827_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hw827_dev -d hw827"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  hw827_pgdata:

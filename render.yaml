@@ -1,0 +1,37 @@
+# Render Blueprint (1-click free deploy from GitHub — zero credit card required).
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: hw827-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile.backend
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: BIND_ADDR
+        value: 0.0.0.0:8080
+      - key: DATABASE_URL
+        sync: false # Paste your free Neon PostgreSQL connection string in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TTL_SECS
+        value: "900"
+      - key: JWT_REFRESH_TTL_SECS
+        value: "604800"
+      - key: MQTT_HOST
+        value: mqtt.flespi.io
+      - key: MQTT_PORT
+        value: "8883"
+      - key: MQTT_CLIENT_ID
+        value: hw827_backend_render
+      - key: MQTT_USERNAME
+        sync: false # Paste your valid hw827_backend flespi token in Render dashboard
+      - key: MQTT_PASSWORD
+        value: ""
+      - key: MQTT_CA_CERT_PATH
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: RUST_LOG
+        value: info

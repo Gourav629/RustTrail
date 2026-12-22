@@ -1,0 +1,21 @@
+# Rust std + Wi-Fi + MQTT/TLS need a larger main task stack
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=20480
+
+# Enable hardware-backed ADC calibration
+CONFIG_ADC_CAL_EFUSE_TP_ENABLE=y
+CONFIG_ADC_CAL_EFUSE_VREF_ENABLE=y
+CONFIG_ADC_CAL_LUT_ENABLE=y
+
+# Keep FreeRTOS tick at 1000 Hz for 10 ms (100 Hz) sampling precision
+CONFIG_FREERTOS_HZ=1000
+
+# Enable TLS root CA bundle for Phase 4 EMQX Cloud verification
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y
+
+# Use 2 MB factory app partition on 4 MB flash (default 1 MB hit 97% in Phase 2)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Enable SNTP time sync
+CONFIG_LWIP_SNTP_MAX_SERVERS=2
